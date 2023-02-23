@@ -46,7 +46,11 @@ NOTE: The max speed must not exceed the max supported in HW. On such case ports 
 How to apply changes in port_config.ini?
 The following options are valid:
 
-Align and Load Minigraph by executing ‘sudo config load_minigraph’, which will create new config_db.json based on the Minigraph and port_config.ini
+Align and Load Minigraph by executing 
+`sudo sonic-cfggen -H -k Accton-AS7712-32X --preset t1 -p /usr/share/sonic/platform/Accton-AS7712-32X/port_config.ini > tmp.json`
+
+`Accton-AS7712-32X` is HwSKU which from `show platform summary`
+
 Align config_db json with the changes done in port_config.ini and reload the configuration by executing ‘sudo config reload‘.
 Once configuration is completed, defaults port’s attributes are used. For example MTU, speed and admin mode. In case non-default values are required need to configure for each (sub)ports. The ports' attribute configuration can be done as for any other non breakout port
 
